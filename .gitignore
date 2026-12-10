@@ -1,0 +1,15 @@
+
+# Editor settings
+.vscode/
+
+# Operating system files
+Thumbs.db
+.DS_Store
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+
+# Log files
+*.log

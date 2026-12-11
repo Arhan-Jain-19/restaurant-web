@@ -62,3 +62,196 @@ if (searchInput) {
     searchInput.addEventListener("input", filterMenu);
     filterMenu();
 }
+
+
+// Shopping cart system
+
+
+const CART_STORAGE_KEY = "oakCafeCart";
+
+const cart = loadCart();
+
+function loadCart() {
+    try {
+        const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+
+        if (!savedCart) {
+            return [];
+        }
+
+        const parsedCart = JSON.parse(savedCart);
+
+        return Array.isArray(parsedCart) ? parsedCart : [];
+
+    } catch (error) {
+        console.error("Unable to load cart:", error);
+        return [];
+    }
+}
+
+function saveCart() {
+    try {
+        localStorage.setItem(
+            CART_STORAGE_KEY,
+            JSON.stringify(cart)
+        );
+    } catch (error) {
+        console.error("Unable to save cart:", error);
+    }
+}
+
+
+const addButtons = document.querySelectorAll(".add-to-cart");
+const cartItems = document.getElementById("cartItems");
+const cartTotal = document.getElementById("cartTotal");
+const clearCartButton = document.getElementById("clearCart");
+
+// Add a product
+function addToCart(id, name, price) {
+    const existingItem = cart.find(item => item.id === id);
+
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({
+            id: id,
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    renderCart();
+}
+
+// Increase or decrease quantity
+function updateQuantity(id, change) {
+    const item = cart.find(item => item.id === id);
+
+    if (!item) {
+        return;
+    }
+
+    item.quantity += change;
+
+    if (item.quantity <= 0) {
+        removeFromCart(id);
+        return;
+    }
+
+    renderCart();
+}
+
+// Remove a product completely
+function removeFromCart(id) {
+    const index = cart.findIndex(item => item.id === id);
+
+    if (index !== -1) {
+        cart.splice(index, 1);
+    }
+
+    renderCart();
+}
+
+// Display the shopping cart
+function renderCart() {
+    saveCart();
+    cartItems.innerHTML = "";
+
+    let total = 0;
+
+    if (cart.length === 0) {
+        cartItems.textContent = "Your cart is empty.";
+    }
+
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        const row = document.createElement("div");
+        row.className = "cart-row";
+
+        const details = document.createElement("div");
+        details.className = "cart-details";
+
+        const name = document.createElement("strong");
+        name.textContent = item.name;
+
+        const price = document.createElement("span");
+        price.textContent = `₹${itemTotal}`;
+
+        details.append(name, price);
+
+        // Quantity controls
+        const controls = document.createElement("div");
+        controls.className = "quantity-controls";
+
+        const decrease = document.createElement("button");
+        decrease.type = "button";
+        decrease.textContent = "−";
+        decrease.setAttribute(
+            "aria-label", `Decrease ${item.name} quantity`
+        );
+        decrease.addEventListener("click", () => {
+            updateQuantity(item.id, -1);
+        });
+
+        const quantity = document.createElement("span");
+        quantity.textContent = item.quantity;
+
+        const increase = document.createElement("button");
+        increase.type = "button";
+        increase.textContent = "+";
+        increase.setAttribute(
+            "aria-label", `Increase ${item.name} quantity`
+        );
+        increase.addEventListener("click", () => {
+            updateQuantity(item.id, 1);
+        });
+
+        controls.append(decrease, quantity, increase);
+
+        // Remove button
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "remove-item";
+        remove.textContent = "Remove";
+        remove.setAttribute(
+            "aria-label", `Remove ${item.name}`
+        );
+
+        remove.addEventListener("click", () => {
+            removeFromCart(item.id);
+        });
+
+        row.append(details, controls, remove);
+        cartItems.appendChild(row);
+    });
+
+    cartTotal.textContent = `₹${total}`;
+    clearCartButton.disabled = cart.length === 0;
+}
+
+// Handle Add button clicks
+addButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        addToCart(
+            button.dataset.id,
+            button.dataset.name,
+            Number(button.dataset.price)
+        );
+    });
+});
+
+// Clear the entire cart
+if (clearCartButton) {
+    clearCartButton.addEventListener("click", () => {
+        cart.length = 0;
+        renderCart();
+    });
+}
+
+// Initialise the cart on the menu page
+if (cartItems && cartTotal && clearCartButton) {
+    renderCart();
+}

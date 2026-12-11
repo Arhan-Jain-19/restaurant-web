@@ -1,0 +1,314 @@
+:root {
+    color-scheme: light;
+}
+/* Base styles */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #F7F4ED;
+    color: #262626;
+    line-height: 1.6;
+}
+
+h1, h2 {
+    font-family: Georgia, serif;
+}
+
+/* Header and navigation */
+
+header {
+    background-color: #233D32;
+    color: white;
+    padding: 24px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: normal;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #B58B55;
+}
+
+/* Main hero section */
+
+main > section:first-child {
+    background-color: #E8E2D5;
+    text-align: center;
+    padding: 110px 20px;
+}
+
+main > section:first-child h2 {
+    font-size: 52px;
+    font-weight: normal;
+    line-height: 1.2;
+    color: #233D32;
+    margin: 0 0 20px;
+}
+
+main > section:first-child p {
+    font-size: 18px;
+    margin-bottom: 32px;
+}
+
+main > section:first-child a {
+    display: inline-block;
+    background-color: #233D32;
+    color: white;
+    padding: 14px 28px;
+    text-decoration: none;
+}
+
+main > section:first-child a:hover {
+    background-color: #345545;
+}
+
+/* About and contact sections */
+
+#about, #contact {
+    max-width: 1000px;
+    margin: auto;
+    padding: 60px 24px;
+}
+
+#about h2, #contact h2 {
+    color: #233D32;
+    font-size: 32px;
+    font-weight: normal;
+    margin-top: 0;
+}
+
+#contact {
+    border-top: 1px solid #D5CFC3;
+}
+
+/* Footer */
+
+footer {
+    background-color: #233D32;
+    color: white;
+    text-align: center;
+    padding: 24px;
+    font-size: 14px;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px;
+    }
+
+    nav {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    main > section:first-child {
+        padding: 75px 20px;
+    }
+
+    main > section:first-child h2 {
+        font-size: 36px;
+    }
+
+    #about, #contact {
+        padding: 40px 24px;
+    }
+}
+
+/* Photographic hero section */
+
+main > section.hero {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)
+        ),
+        url("assets/images/cafe-interior.jpg");
+
+    background-size: cover;
+    background-position: center;
+    min-height: 75vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    padding: 60px 24px;
+}
+
+main > section.hero h2 {
+    color: white;
+    font-size: clamp(36px, 5vw, 72px);
+    max-width: 850px;
+}
+
+main > section.hero p {
+    color: #F7F4ED;
+    max-width: 600px;
+}
+
+main > section.hero a {
+    background-color: #F7F4ED;
+    color: #233D32;
+    border: 1px solid #F7F4ED;
+}
+
+main > section.hero a:hover {
+    background-color: #233D32;
+    color: white;
+}
+
+/* Digital menu page */
+
+.menu-page {
+    max-width: 900px;
+    margin: auto;
+    padding: 60px 24px;
+}
+
+.menu-intro {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.menu-intro h2 {
+    font-size: 48px;
+    font-weight: normal;
+    color: #233D32;
+    margin: 0;
+}
+
+.menu-category {
+    margin-bottom: 50px;
+}
+
+.menu-category h2 {
+    font-size: 30px;
+    color: #233D32;
+    font-weight: normal;
+    border-bottom: 2px solid #B58B55;
+    padding-bottom: 12px;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #D5CFC3;
+}
+
+.menu-item h3 {
+    margin: 0 0 5px;
+    font-size: 18px;
+}
+
+.menu-item p {
+    margin: 0;
+    color: #666666;
+    font-size: 14px;
+}
+
+.menu-item span {
+    font-weight: bold;
+    color: #233D32;
+    white-space: nowrap;
+}
+
+/* Menu category filters */
+
+.menu-filters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+.menu-filters button {
+    background-color: transparent;
+    color: #233D32;
+    border: 1px solid #233D32;
+    padding: 12px 24px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.menu-filters button:hover,
+.menu-filters button.active {
+    background-color: #233D32;
+    color: white;
+}
+
+.menu-category[hidden] {
+    display: none;
+}
+
+/* Menu search */
+
+.menu-search {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 25px;
+}
+
+.menu-search input {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 16px;
+    font-family: inherit;
+    color: #262626;
+    background-color: #FFFFFF;
+    border: 1px solid #D5CFC3;
+    border-radius: 4px;
+}
+
+.menu-search input:focus {
+    outline: 2px solid #233D32;
+    outline-offset: 2px;
+}
+
+.menu-item[hidden],
+.menu-category[hidden] {
+    display: none;
+}
+
+#noResults {
+    text-align: center;
+    padding: 30px;
+    color: #666666;
+}

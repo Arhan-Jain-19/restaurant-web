@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu | The Oak Cafe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>The Oak Cafe</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+            
+        </nav>
+    </header>
+
+    <main class="menu-page">
+
+        <div class="menu-intro">
+            <h2>Our Menu</h2>
+            <p>Fresh ingredients. Exceptional flavours.</p>
+        </div>
+        
+        
+        <div class="menu-search">
+            <input
+                type="search"
+                id="menuSearch"
+                aria-label="Search menu"
+                placeholder="Search for a dish..."
+            >
+        </div>
+
+        <div class="menu-filters">
+            <button class="active" data-filter="all">All</button>
+            <button data-filter="coffee">Coffee</button>
+            <button data-filter="food">Food</button>
+            <button data-filter="desserts">Desserts</button>
+        </div>
+
+        <section class="menu-category" data-category="coffee">
+            <h2>Coffee</h2>
+
+            <article class="menu-item">
+                <div>
+                    <h3>Espresso</h3>
+                    <p>Rich and concentrated coffee.</p>
+                </div>
+                <span>₹99</span>
+            </article>
+
+            <article class="menu-item">
+                <div>
+                    <h3>Cappuccino</h3>
+                    <p>Espresso with steamed milk and foam.</p>
+                </div>
+                <span>₹149</span>
+            </article>
+
+            <article class="menu-item">
+                <div>
+                    <h3>Cold Coffee</h3>
+                    <p>Chilled coffee blended with milk.</p>
+                </div>
+                <span>₹179</span>
+            </article>
+        </section>
+
+        <section class="menu-category" data-category="food">
+            <h2>Food</h2>
+
+            <article class="menu-item">
+                <div>
+                    <h3>Grilled Sandwich</h3>
+                    <p>Fresh vegetables and melted cheese.</p>
+                </div>
+                <span>₹169</span>
+            </article>
+
+            <article class="menu-item">
+                <div>
+                    <h3>Margherita Pizza</h3>
+                    <p>Tomato, mozzarella and fresh basil.</p>
+                </div>
+                <span>₹299</span>
+            </article>
+
+            <article class="menu-item">
+                <div>
+                    <h3>White Sauce Pasta</h3>
+                    <p>Creamy pasta with herbs.</p>
+                </div>
+                <span>₹249</span>
+            </article>
+        </section>
+
+        <section class="menu-category" data-category="desserts">
+            <h2>Desserts</h2>
+
+            <article class="menu-item">
+                <div>
+                    <h3>Chocolate Brownie</h3>
+                    <p>Warm and rich chocolate brownie.</p>
+                </div>
+                <span>₹149</span>
+            </article>
+
+            <article class="menu-item">
+                <div>
+                    <h3>Vanilla Ice Cream</h3>
+                    <p>Classic creamy vanilla ice cream.</p>
+                </div>
+                <span>₹99</span>
+            </article>
+        </section>
+<p id="noResults" hidden>
+    No matching items found.
+</p>
+    </main>
+
+    <footer>
+        <p>The Oak Cafe | Demonstration Website</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

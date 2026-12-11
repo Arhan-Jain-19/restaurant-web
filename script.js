@@ -368,7 +368,7 @@ function placeWhatsAppOrder() {
         return;
     }
 
-    const restaurantPhone = "917879975756";
+    const restaurantPhone = "918269171807";
 
     if (!/^[1-9]\d{7,14}$/.test(restaurantPhone)) {
         alert("Restaurant WhatsApp number is not configured.");

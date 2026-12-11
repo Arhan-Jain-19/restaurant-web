@@ -526,3 +526,121 @@ main > section.hero a:hover {
     text-align: center;
     margin-top: 12px;
 }
+
+/* Checkout review dialog */
+
+#checkoutDialog {
+    width: min(500px, 90vw);
+    max-height: 85vh;
+    padding: 25px;
+    border: none;
+    border-radius: 12px;
+    background-color: #F7F4ED;
+    color: #233D32;
+    box-sizing: border-box;
+    overflow-y: auto;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+}
+
+#checkoutDialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.checkout-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.checkout-header h2 {
+    margin: 0;
+}
+
+#closeCheckout {
+    background: transparent;
+    color: #233D32;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.checkout-info {
+    background-color: #E5ECE5;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.checkout-info p {
+    margin: 5px 0;
+}
+
+#checkoutReference {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.checkout-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #D5CFC3;
+}
+
+.checkout-total {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+    font-size: 20px;
+}
+
+.checkout-notes {
+    background-color: #FFFFFF;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+.checkout-notes p {
+    margin: 8px 0 0;
+    white-space: pre-wrap;
+}
+
+#confirmOrder,
+#editOrder {
+    width: 100%;
+    padding: 13px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#confirmOrder {
+    background-color: #128C7E;
+    color: white;
+    border: none;
+}
+
+#confirmOrder:hover {
+    background-color: #075E54;
+}
+
+#editOrder {
+    background-color: transparent;
+    color: #233D32;
+    border: 1px solid #233D32;
+    margin-top: 10px;
+}
+
+.checkout-disclaimer {
+    font-size: 12px;
+    color: #666666;
+    text-align: center;
+    line-height: 1.5;
+    margin-top: 15px;
+}

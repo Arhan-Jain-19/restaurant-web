@@ -333,7 +333,8 @@ function updateOrderButton() {
 function generateOrderMessage() {
     let message = "*NEW ORDER - THE OAK CAFE*\n\n";
 
-    message += `Table: ${tableNumber}\n\n`;
+    message += `Table: ${tableNumber}\n`;
+message += `Order Reference: ${currentOrderReference}\n\n`;
     message += "*Order Details:*\n";
 
     let total = 0;
@@ -394,8 +395,119 @@ const placeOrderButton =
 if (placeOrderButton) {
     placeOrderButton.addEventListener(
         "click",
-        placeWhatsAppOrder
+        openCheckout
     );
 }
 
 updateOrderButton();
+
+// Order review and checkout system
+
+let currentOrderReference = "";
+let lastOrderSignature = "";
+
+const checkoutDialog =
+    document.getElementById("checkoutDialog");
+
+// Generate an order reference
+
+function generateOrderReference() {
+    const uniquePart = crypto.randomUUID();
+
+    return `OAK-${tableNumber}-${uniquePart}`;
+}
+
+// Open the order review dialog
+
+function openCheckout() {
+    if (
+        cart.length === 0 ||
+        tableNumber === null ||
+        !checkoutDialog
+    ) {
+        return;
+    }
+
+    const notes =
+        document.getElementById("orderNotes").value.trim();
+
+    const orderSignature = JSON.stringify({
+        table: tableNumber,
+        items: cart,
+        notes: notes
+    });
+
+    // Reuse the reference when the order is unchanged
+
+    if (orderSignature !== lastOrderSignature) {
+        currentOrderReference = generateOrderReference();
+        lastOrderSignature = orderSignature;
+    }
+
+    document.getElementById("checkoutTable").textContent =
+        `Dining at Table ${tableNumber}`;
+
+    document.getElementById("checkoutReference").textContent =
+        `Reference: ${currentOrderReference}`;
+
+    const checkoutItems =
+        document.getElementById("checkoutItems");
+
+    checkoutItems.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+
+        total += itemTotal;
+
+        const row = document.createElement("div");
+        row.className = "checkout-item";
+
+        const name = document.createElement("span");
+
+        name.textContent =
+            `${item.quantity} × ${item.name}`;
+
+        const price = document.createElement("strong");
+
+        price.textContent = `₹${itemTotal}`;
+
+        row.append(name, price);
+
+        checkoutItems.appendChild(row);
+    });
+
+    document.getElementById("checkoutTotal").textContent =
+        `₹${total}`;
+
+    document.getElementById("checkoutNotes").textContent =
+        notes || "None";
+
+    checkoutDialog.showModal();
+}
+
+// Close the checkout dialog
+
+function closeCheckout() {
+    if (checkoutDialog) {
+        checkoutDialog.close();
+    }
+}
+
+// Checkout button event listeners
+
+if (checkoutDialog) {
+    document.getElementById("closeCheckout")
+        .addEventListener("click", closeCheckout);
+
+    document.getElementById("editOrder")
+        .addEventListener("click", closeCheckout);
+
+    document.getElementById("confirmOrder")
+        .addEventListener("click", () => {
+            placeWhatsAppOrder();
+            closeCheckout();
+        });
+}

@@ -215,7 +215,7 @@
 </div>
 
 <button id="placeOrder" type="button" disabled>
-    Order via WhatsApp
+    Review Order
 </button>
 
 <p id="orderStatus" role="status">
@@ -229,6 +229,52 @@
     <footer>
         <p>The Oak Cafe | Demonstration Website</p>
     </footer>
+
+<!-- Order review dialog -->
+
+<dialog id="checkoutDialog">
+
+    <div class="checkout-header">
+        <h2>Review Your Order</h2>
+
+        <button
+            id="closeCheckout"
+            type="button"
+            aria-label="Close order review"
+        >×</button>
+    </div>
+
+    <div class="checkout-info">
+        <p id="checkoutTable"></p>
+        <p id="checkoutReference"></p>
+    </div>
+
+    <div id="checkoutItems"></div>
+
+    <div class="checkout-total">
+        <strong>Subtotal</strong>
+        <strong id="checkoutTotal">₹0</strong>
+    </div>
+
+    <div class="checkout-notes">
+        <strong>Special instructions</strong>
+        <p id="checkoutNotes"></p>
+    </div>
+
+    <button id="confirmOrder" type="button">
+        Confirm &amp; Open WhatsApp
+    </button>
+
+    <button id="editOrder" type="button">
+        Edit Order
+    </button>
+
+    <p class="checkout-disclaimer">
+        Press Send in WhatsApp to submit your order.
+        Wait for the restaurant to confirm it.
+    </p>
+
+</dialog>
 
     <script src="script.js"></script>
 </body>

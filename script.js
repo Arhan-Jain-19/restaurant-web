@@ -242,6 +242,7 @@ function renderCart() {
 
     cartTotal.textContent = `₹${total}`;
     clearCartButton.disabled = cart.length === 0;
+    updateOrderButton();
 }
 
 // Handle Add button clicks
@@ -298,3 +299,103 @@ function displayTableInfo() {
 }
 
 displayTableInfo();
+
+// WhatsApp order submission system
+
+function updateOrderButton() {
+    const orderButton =
+        document.getElementById("placeOrder");
+
+    const orderStatus =
+        document.getElementById("orderStatus");
+
+    if (!orderButton || !orderStatus) {
+        return;
+    }
+
+    orderButton.disabled =
+        cart.length === 0 || tableNumber === null;
+
+    if (tableNumber === null) {
+        orderStatus.textContent =
+            "Scan your table QR code to place an order.";
+    } else if (cart.length === 0) {
+        orderStatus.textContent =
+            "Add items to your cart to place an order.";
+    } else {
+        orderStatus.textContent =
+            `Ready to order from Table ${tableNumber}.`;
+    }
+}
+
+// Generate the order message
+
+function generateOrderMessage() {
+    let message = "*NEW ORDER - THE OAK CAFE*\n\n";
+
+    message += `Table: ${tableNumber}\n\n`;
+    message += "*Order Details:*\n";
+
+    let total = 0;
+
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+
+        message +=
+            `${item.quantity} x ${item.name} - ₹${itemTotal}\n`;
+
+        total += itemTotal;
+    });
+
+    message += `\n*Subtotal: ₹${total}*\n`;
+
+    const notes =
+        document.getElementById("orderNotes").value.trim();
+
+    message +=
+        `\nSpecial instructions: ${notes || "None"}\n`;
+
+    message += "\nPlease confirm my order.";
+
+    return message;
+}
+
+// Open WhatsApp with the order
+
+function placeWhatsAppOrder() {
+    if (cart.length === 0 || tableNumber === null) {
+        return;
+    }
+
+    const restaurantPhone = "917879975756";
+
+    if (!/^[1-9]\d{7,14}$/.test(restaurantPhone)) {
+        alert("Restaurant WhatsApp number is not configured.");
+        return;
+    }
+
+    const message = generateOrderMessage();
+
+    const whatsappURL =
+        `https://wa.me/${restaurantPhone}?text=${encodeURIComponent(message)}`;
+
+    window.open(
+        whatsappURL,
+        "_blank",
+        "noopener,noreferrer"
+    );
+}
+
+// Handle order button clicks
+
+const placeOrderButton =
+    document.getElementById("placeOrder");
+
+if (placeOrderButton) {
+    placeOrderButton.addEventListener(
+        "click",
+        placeWhatsAppOrder
+    );
+}
+
+updateOrderButton();

@@ -470,3 +470,59 @@ main > section.hero a:hover {
     font-size: 14px;
     margin: 6px 0 0;
 }
+
+/* Order submission */
+
+.order-instructions {
+    margin-top: 25px;
+}
+
+.order-instructions label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #233D32;
+}
+
+#orderNotes {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #C8D5CB;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    box-sizing: border-box;
+    background-color: #FFFFFF;
+    color: #333333;
+}
+
+#placeOrder {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #128C7E;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#placeOrder:hover:not(:disabled) {
+    background-color: #075E54;
+}
+
+#placeOrder:disabled {
+    background-color: #AAAAAA;
+    cursor: not-allowed;
+}
+
+#orderStatus {
+    font-size: 13px;
+    color: #666666;
+    text-align: center;
+    margin-top: 12px;
+}

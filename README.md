@@ -20,6 +20,41 @@ customer experience.
 
 ## Features
 
+
+## Project Screenshots
+
+### Restaurant Homepage
+
+![Restaurant Homepage](assets/screenshots/homepage.png)
+
+### Interactive Digital Menu
+
+![Digital Menu](assets/screenshots/digital-menu.png)
+
+### Shopping Cart
+
+![Shopping Cart](assets/screenshots/shopping-cart.png)
+
+### Checkout and Order Confirmation
+
+![Checkout Confirmation](assets/screenshots/checkout.png)
+
+### Responsive Mobile Interface
+
+<p align="center">
+  <img src="assets/screenshots/mobile-view.png" width="280" alt="Mobile Digital Menu">
+  <img src="assets/screenshots/mobile-cart.png" width="280" alt="Mobile Shopping Cart">
+</p>
+
+### Automated Printable QR Table Cards
+
+![Printable QR Table Cards](assets/screenshots/qr-table-cards.png)
+
+[Download Printable Table Cards (PDF)](https://arhan-jain-19.github.io/restaurant-web/printable_cards/all_table_cards_A4.pdf)
+
+---
+
+
 ### Restaurant Website
 
 - Responsive desktop and mobile interface

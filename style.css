@@ -446,3 +446,27 @@ main > section.hero a:hover {
         flex-basis: 100%;
     }
 }
+
+/* Table identification */
+
+.table-info {
+    max-width: 500px;
+    margin: 0 auto 30px;
+    padding: 16px 20px;
+    background-color: #E5ECE5;
+    border: 1px solid #C8D5CB;
+    border-radius: 6px;
+    text-align: center;
+}
+
+#tableLabel {
+    color: #233D32;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#tableDescription {
+    color: #52695C;
+    font-size: 14px;
+    margin: 6px 0 0;
+}

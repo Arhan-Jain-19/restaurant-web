@@ -63,11 +63,23 @@ if (searchInput) {
     filterMenu();
 }
 
+const urlParams = new URLSearchParams(
+    window.location.search
+);
 
+const rawTableNumber = urlParams.get("table");
+
+const tableNumber =
+    rawTableNumber &&
+    /^[1-9]\d?$/.test(rawTableNumber)
+        ? Number(rawTableNumber)
+        : null;
 // Shopping cart system
 
 
-const CART_STORAGE_KEY = "oakCafeCart";
+const CART_STORAGE_KEY = tableNumber !== null
+    ? `oakCafeCart_table_${tableNumber}`
+    : "oakCafeCart_guest";
 
 const cart = loadCart();
 
@@ -255,3 +267,34 @@ if (clearCartButton) {
 if (cartItems && cartTotal && clearCartButton) {
     renderCart();
 }
+
+// Table identification system
+
+
+
+const tableLabel = document.getElementById("tableLabel");
+
+const tableDescription =
+    document.getElementById("tableDescription");
+
+function displayTableInfo() {
+    if (!tableLabel || !tableDescription) {
+        return;
+    }
+
+    if (tableNumber !== null) {
+        tableLabel.textContent =
+            `Dining at Table ${tableNumber}`;
+
+        tableDescription.textContent =
+            "Your table has been identified.";
+    } else {
+        tableLabel.textContent =
+            "Browsing our menu";
+
+        tableDescription.textContent =
+            "Scan your table QR code to start ordering.";
+    }
+}
+
+displayTableInfo();
